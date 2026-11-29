@@ -1,0 +1,16 @@
+[component]
+kind = "tool"
+version = "0.1.0"
+format = "shell"
+id = "sigmaos-omarchy-menu"
+license = "GPL-3.0-or-later"
+description = "SigmaOS application launcher inspired by Omarchy menu. Provides TUI menu for applications, system management, settings, and power options."
+
+[contract]
+provides = ["app-launcher", "omarchy-menu", "application-menu"]
+depends_on = ["fzf", "sigmaos-theme-picker", "sigmaos-update"]
+
+[maturity]
+status = "alpha"
+test_evidence = "shell script, bash -n syntax check"
+next_milestone = "Add GUI mode, plugin system, custom menu items"
