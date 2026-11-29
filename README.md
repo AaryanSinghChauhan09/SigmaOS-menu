@@ -14,3 +14,10 @@ cargo test
 ```
 
 Part of the SigmaOS multi-repository component ecosystem.
+
+## See Also
+
+- [[SigmaOS-theme-picker]] - Theme selection
+- [[SigmaOS-update-system]] - System updates
+- [[SigmaOS-system-profile]] - System configuration
+- [[SigmaOS-sigma-sh]] - SigmaOS shell
