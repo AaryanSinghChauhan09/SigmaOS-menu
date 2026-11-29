@@ -222,6 +222,137 @@ mod tests {
         let mut c = DesktopConfig::new();
         assert!(matches!(c.exec_once("  "), Err(DesktopError::EmptyExec)));
     }
+
+    #[test]
+    fn empty_general_key_fails() {
+        let mut c = DesktopConfig::new();
+        assert!(matches!(c.general("", "value"), Err(DesktopError::EmptyGeneral)));
+        assert!(matches!(c.general("   ", "value"), Err(DesktopError::EmptyGeneral)));
+    }
+
+    #[test]
+    fn monitor_preferred_accepted() {
+        let mut c = DesktopConfig::new();
+        assert!(c.monitor("DP-1,preferred,auto-right,auto,1").is_ok());
+        assert!(c.monitor("HDMI-A-1,highres,0x0,1").is_ok());
+        assert!(c.monitor("DP-2,highrr,preferred,1").is_ok());
+    }
+
+    #[test]
+    fn monitor_too_few_fields_fails() {
+        let mut c = DesktopConfig::new();
+        assert!(matches!(c.monitor("DP-1,1920x1080"), Err(DesktopError::BadMonitor(_))));
+        assert!(matches!(c.monitor("DP-1"), Err(DesktopError::BadMonitor(_))));
+    }
+
+    #[test]
+    fn bind_empty_mods_fails() {
+        let mut c = DesktopConfig::new();
+        assert!(matches!(
+            c.bind(Keybind {
+                mods: "".to_string(),
+                key: "Return".to_string(),
+                dispatcher: "exec".to_string(),
+                arg: "kitty".to_string(),
+            }),
+            Err(DesktopError::BadBind(_))
+        ));
+    }
+
+    #[test]
+    fn bind_empty_key_fails() {
+        let mut c = DesktopConfig::new();
+        assert!(matches!(
+            c.bind(Keybind {
+                mods: "SUPER".to_string(),
+                key: "".to_string(),
+                dispatcher: "exec".to_string(),
+                arg: "kitty".to_string(),
+            }),
+            Err(DesktopError::BadBind(_))
+        ));
+    }
+
+    #[test]
+    fn bind_empty_dispatcher_fails() {
+        let mut c = DesktopConfig::new();
+        assert!(matches!(
+            c.bind(Keybind {
+                mods: "SUPER".to_string(),
+                key: "Return".to_string(),
+                dispatcher: "".to_string(),
+                arg: "kitty".to_string(),
+            }),
+            Err(DesktopError::BadBind(_))
+        ));
+    }
+
+    #[test]
+    fn bind_empty_arg_fails() {
+        let mut c = DesktopConfig::new();
+        assert!(matches!(
+            c.bind(Keybind {
+                mods: "SUPER".to_string(),
+                key: "Return".to_string(),
+                dispatcher: "exec".to_string(),
+                arg: "".to_string(),
+            }),
+            Err(DesktopError::BadBind(_))
+        ));
+    }
+
+    #[test]
+    fn render_empty_config() {
+        let c = DesktopConfig::new();
+        assert_eq!(c.render(), "");
+    }
+
+    #[test]
+    fn render_multiple_monitors() {
+        let mut c = DesktopConfig::new();
+        c.monitor("DP-1,2560x1440@144,0x0,1").unwrap();
+        c.monitor("HDMI-A-1,preferred,auto-right,auto,1").unwrap();
+        let text = c.render();
+        assert!(text.contains("monitor=DP-1,2560x1440@144,0x0,1"));
+        assert!(text.contains("monitor=HDMI-A-1,preferred,auto-right,auto,1"));
+    }
+
+    #[test]
+    fn render_multiple_exec_once() {
+        let mut c = DesktopConfig::new();
+        c.exec_once("waybar").unwrap();
+        c.exec_once("swaybg -i /usr/share/backgrounds/omarchy.png").unwrap();
+        let text = c.render();
+        assert!(text.contains("exec-once = waybar"));
+        assert!(text.contains("exec-once = swaybg -i /usr/share/backgrounds/omarchy.png"));
+    }
+
+    #[test]
+    fn general_overwrites_existing() {
+        let mut c = DesktopConfig::new();
+        c.general("layout", "dwindle").unwrap();
+        c.general("layout", "master").unwrap();
+        let text = c.render();
+        assert!(text.contains("layout = master"));
+        assert!(!text.contains("layout = dwindle"));
+    }
+
+    #[test]
+    fn exec_once_allows_duplicates() {
+        let mut c = DesktopConfig::new();
+        c.exec_once("waybar").unwrap();
+        c.exec_once("waybar").unwrap();
+        let text = c.render();
+        assert_eq!(text.matches("exec-once = waybar").count(), 2);
+    }
+
+    #[test]
+    fn keybind_with_complex_mods() {
+        let mut c = DesktopConfig::new();
+        c.keybind("SUPER SHIFT CTRL", "F12", "exec", "screenshot").unwrap();
+        let text = c.render();
+        assert!(text.contains("bind=SUPER SHIFT CTRL, F12, exec, screenshot"));
+    }
 }
 
 /// Backwards-compatible component handle (kept for existing callers/tests).
