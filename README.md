@@ -21,3 +21,9 @@ Part of the SigmaOS multi-repository component ecosystem.
 - [[SigmaOS-update-system]] - System updates
 - [[SigmaOS-system-profile]] - System configuration
 - [[SigmaOS-sigma-sh]] - SigmaOS shell
+
+## Commands
+
+`sigmaos-omarchy-menu` — Omarchy application menu.
+
+- `list/launch/search`
