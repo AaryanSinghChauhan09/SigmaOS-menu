@@ -1,6 +1,6 @@
 # AGENTS — SigmaOS-menu
 
-Application launcher for SigmaOS SigmaOS-native launcher.
+Application launcher for SigmaOS.
 
 Automated agents working on this component must:
 - Maintain bash compatibility (POSIX sh where possible).
