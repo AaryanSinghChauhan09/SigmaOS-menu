@@ -1,6 +1,6 @@
 # SigmaOS-menu
 
-SigmaOS SigmaOS-menu component
+SigmaOS-menu component
 
 - **Category:** Components
 - **Engine:** component
