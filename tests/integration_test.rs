@@ -1,8 +1,8 @@
-// Integration test for SigmaOS-omarchy-menu
+// Integration test for SigmaOS-menu
 // Verifies the crate builds and links as a dependency.
 #![allow(unused_imports)]
 
-use sigmaos_omarchy_menu as _;
+use sigmaos_menu as _;
 
 #[test]
 fn crate_links_and_runs() {

@@ -1,12 +1,12 @@
 [package]
-name = "sigmaos_omarchy_menu"
+name = "sigmaos_menu"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-description = "SigmaOS omarchy-menu component inspired by Linux Mint / Omarchy / Arch Linux."
+description = "SigmaOS sigmaos-menu component SigmaOS application launcher."
 
 [dependencies]
 
 [lib]
-name = "sigmaos_omarchy_menu"
+name = "sigmaos_menu"
 path = "src/lib.rs"

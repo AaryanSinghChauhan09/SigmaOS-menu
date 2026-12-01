@@ -1,6 +1,6 @@
-# SigmaOS-omarchy-menu
+# SigmaOS-menu
 
-SigmaOS SigmaOS-omarchy-menu component
+SigmaOS SigmaOS-menu component
 
 - **Category:** Components
 - **Engine:** component
@@ -24,6 +24,6 @@ Part of the SigmaOS multi-repository component ecosystem.
 
 ## Commands
 
-`sigmaos-omarchy-menu` — Omarchy application menu.
+`sigmaos-menu` — SigmaOS application menu.
 
 - `list/launch/search`

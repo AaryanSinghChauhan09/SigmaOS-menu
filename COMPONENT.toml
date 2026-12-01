@@ -3,11 +3,11 @@
 # ---
 
 [component]
-name = "SigmaOS-omarchy-menu"
+name = "SigmaOS-menu"
 kind = "component"
 version = "0.1.0"
 format = "source"
-id = "SigmaOS-omarchy-menu"
+id = "SigmaOS-menu"
 license = "GPL-3.0-or-later"
 
 [component.metadata]

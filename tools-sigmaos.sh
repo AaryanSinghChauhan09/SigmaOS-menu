@@ -1,5 +1,5 @@
 #!/bin/bash
-# tools-sigmaos.sh - Interconnect tool for SigmaOS-omarchy-menu
+# tools-sigmaos.sh - Interconnect tool for SigmaOS-menu
 # Provides integration with other SigmaOS components.
 
 set -euo pipefail
@@ -34,33 +34,33 @@ EOF
 
 case "${1:-}" in
     info)
-        echo "Component: SigmaOS-omarchy-menu"
+        echo "Component: SigmaOS-menu"
         echo "Kind: tool"
         echo "Version: 0.1.0"
-        echo "Provides: app-launcher, omarchy-menu, application-menu"
+        echo "Provides: app-launcher, sigmaos-menu, application-menu"
         echo "Depends: fzf, sigmaos-theme-picker, sigmaos-update"
         ;;
     menu)
         shift
-        "$SCRIPT_DIR/sigmaos-omarchy-menu" "$@"
+        "$SCRIPT_DIR/sigmaos-menu" "$@"
         ;;
     apps)
-        "$SCRIPT_DIR/sigmaos-omarchy-menu" --apps
+        "$SCRIPT_DIR/sigmaos-menu" --apps
         ;;
     system)
-        "$SCRIPT_DIR/sigmaos-omarchy-menu" --system
+        "$SCRIPT_DIR/sigmaos-menu" --system
         ;;
     settings)
-        "$SCRIPT_DIR/sigmaos-omarchy-menu" --settings
+        "$SCRIPT_DIR/sigmaos-menu" --settings
         ;;
     power)
-        "$SCRIPT_DIR/sigmaos-omarchy-menu" --power
+        "$SCRIPT_DIR/sigmaos-menu" --power
         ;;
     theme)
-        "$SCRIPT_DIR/sigmaos-omarchy-menu" --theme
+        "$SCRIPT_DIR/sigmaos-menu" --theme
         ;;
     update)
-        "$SCRIPT_DIR/sigmaos-omarchy-menu" --update
+        "$SCRIPT_DIR/sigmaos-menu" --update
         ;;
     peers)
         echo "Peer components:"
@@ -80,9 +80,9 @@ case "${1:-}" in
         done
         ;;
     status)
-        echo "SigmaOS-omarchy-menu status:"
-        echo "  Script: $SCRIPT_DIR/sigmaos-omarchy-menu"
-        echo "  Executable: $(test -x "$SCRIPT_DIR/sigmaos-omarchy-menu" && echo yes || echo no)"
+        echo "SigmaOS-menu status:"
+        echo "  Script: $SCRIPT_DIR/sigmaos-menu"
+        echo "  Executable: $(test -x "$SCRIPT_DIR/sigmaos-menu" && echo yes || echo no)"
         echo "  fzf available: $(command -v fzf &>/dev/null && echo yes || echo no)"
         ;;
     sync)

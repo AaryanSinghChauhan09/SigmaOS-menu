@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! SigmaOS-omarchy-menu — SigmaOS omarchy-menu component inspired by Omarchy Linux.
+//! SigmaOS-menu — SigmaOS sigmaos-menu component inspired by SigmaOS.
 //!
-//! Omarchy/Hyprland-style shell config: monitors, keybinds, exec-once; fail-fast validation, deterministic render.
+//! Hyprland-style shell config: monitors, keybinds, exec-once; fail-fast validation, deterministic render.
 //! Principles: single responsibility, fail-fast, defensive programming,
 //! component isolation, stable API, deterministic tests.
 
@@ -42,7 +42,7 @@ impl fmt::Display for DesktopError {
 
 impl std::error::Error for DesktopError {}
 
-/// A Hyprland/Omarchy-style keybind: `mods, key, dispatcher, arg`.
+/// A Hyprland-style keybind: `mods, key, dispatcher, arg`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Keybind {
     /// Modifier string, e.g. `SUPER`, `SUPER SHIFT`, `ALT`.
@@ -55,7 +55,7 @@ pub struct Keybind {
     pub arg: String,
 }
 
-/// Desktop shell configuration (Hyprland/waybar/Omarchy inspired).
+/// Desktop shell configuration (Hyprland/waybar inspired).
 #[derive(Debug, Default)]
 pub struct DesktopConfig {
     general: BTreeMap<String, String>,
@@ -140,7 +140,7 @@ impl DesktopConfig {
         Ok(())
     }
 
-    /// Render deterministic config text (Omarchy/Hyprland `key = value` style).
+    /// Render deterministic config text (Hyprland `key = value` style).
     pub fn render(&self) -> String {
         let mut out = String::new();
         for (k, v) in &self.general {
@@ -174,12 +174,12 @@ mod tests {
         c.keybind("SUPER", "Return", "exec", "kitty")?;
         c.keybind("SUPER SHIFT", "E", "exec", "nautilus")?;
         c.exec_once("waybar")?;
-        c.exec_once("swaybg -i /usr/share/backgrounds/omarchy.png")?;
+        c.exec_once("swaybg -i /usr/share/backgrounds/sigmaos.png")?;
         Ok(c)
     }
 
     #[test]
-    fn renders_omarchy_style_config() {
+    fn renders_sigmaos_style_config() {
         let text = build().unwrap().render();
         assert!(text.contains("layout = dwindle"));
         assert!(text.contains("monitor=DP-1,2560x1440@144,0x0,1"));
@@ -321,10 +321,10 @@ mod tests {
     fn render_multiple_exec_once() {
         let mut c = DesktopConfig::new();
         c.exec_once("waybar").unwrap();
-        c.exec_once("swaybg -i /usr/share/backgrounds/omarchy.png").unwrap();
+        c.exec_once("swaybg -i /usr/share/backgrounds/sigmaos.png").unwrap();
         let text = c.render();
         assert!(text.contains("exec-once = waybar"));
-        assert!(text.contains("exec-once = swaybg -i /usr/share/backgrounds/omarchy.png"));
+        assert!(text.contains("exec-once = swaybg -i /usr/share/backgrounds/sigmaos.png"));
     }
 
     #[test]

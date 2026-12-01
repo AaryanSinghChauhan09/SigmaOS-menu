@@ -1,10 +1,10 @@
 #!/bin/bash
-# sigmaos-omarchy-menu - SigmaOS application launcher (inspired by Omarchy menu)
+# sigmaos-menu - SigmaOS application launcher (SigmaOS-native launcher)
 #
 # Provides a TUI/GUI menu for launching applications, managing system,
 # and accessing common tasks. Uses fzf or similar for fuzzy selection.
 #
-# Usage: sigmaos-omarchy-menu [options]
+# Usage: sigmaos-menu [options]
 #
 # Options:
 #   --apps        Show application menu (default)

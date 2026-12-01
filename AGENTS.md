@@ -1,20 +1,20 @@
-# AGENTS — SigmaOS-omarchy-menu
+# AGENTS — SigmaOS-menu
 
-Application launcher for SigmaOS inspired by Omarchy menu.
+Application launcher for SigmaOS SigmaOS-native launcher.
 
 Automated agents working on this component must:
 - Maintain bash compatibility (POSIX sh where possible).
 - Keep all code and documentation SigmaOS-native.
 - Follow SOLID, DRY, KISS, YAGNI principles.
-- Run `bash -n sigmaos-omarchy-menu` to verify syntax before committing.
+- Run `bash -n sigmaos-menu` to verify syntax before committing.
 - Keep `COMPONENT.toml`, `README.md` (`## See Also`), and `tools-sigmaos.sh` up to date.
 
 ## Build & Test
 
 ```sh
-bash -n sigmaos-omarchy-menu
-./sigmaos-omarchy-menu --help
-./sigmaos-omarchy-menu --apps
+bash -n sigmaos-menu
+./sigmaos-menu --help
+./sigmaos-menu --apps
 ```
 
 ## Rules
