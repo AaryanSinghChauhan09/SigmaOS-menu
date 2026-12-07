@@ -226,8 +226,14 @@ mod tests {
     #[test]
     fn empty_general_key_fails() {
         let mut c = DesktopConfig::new();
-        assert!(matches!(c.general("", "value"), Err(DesktopError::EmptyGeneral)));
-        assert!(matches!(c.general("   ", "value"), Err(DesktopError::EmptyGeneral)));
+        assert!(matches!(
+            c.general("", "value"),
+            Err(DesktopError::EmptyGeneral)
+        ));
+        assert!(matches!(
+            c.general("   ", "value"),
+            Err(DesktopError::EmptyGeneral)
+        ));
     }
 
     #[test]
@@ -241,8 +247,14 @@ mod tests {
     #[test]
     fn monitor_too_few_fields_fails() {
         let mut c = DesktopConfig::new();
-        assert!(matches!(c.monitor("DP-1,1920x1080"), Err(DesktopError::BadMonitor(_))));
-        assert!(matches!(c.monitor("DP-1"), Err(DesktopError::BadMonitor(_))));
+        assert!(matches!(
+            c.monitor("DP-1,1920x1080"),
+            Err(DesktopError::BadMonitor(_))
+        ));
+        assert!(matches!(
+            c.monitor("DP-1"),
+            Err(DesktopError::BadMonitor(_))
+        ));
     }
 
     #[test]
@@ -321,7 +333,8 @@ mod tests {
     fn render_multiple_exec_once() {
         let mut c = DesktopConfig::new();
         c.exec_once("waybar").unwrap();
-        c.exec_once("swaybg -i /usr/share/backgrounds/sigmaos.png").unwrap();
+        c.exec_once("swaybg -i /usr/share/backgrounds/sigmaos.png")
+            .unwrap();
         let text = c.render();
         assert!(text.contains("exec-once = waybar"));
         assert!(text.contains("exec-once = swaybg -i /usr/share/backgrounds/sigmaos.png"));
@@ -349,7 +362,8 @@ mod tests {
     #[test]
     fn keybind_with_complex_mods() {
         let mut c = DesktopConfig::new();
-        c.keybind("SUPER SHIFT CTRL", "F12", "exec", "screenshot").unwrap();
+        c.keybind("SUPER SHIFT CTRL", "F12", "exec", "screenshot")
+            .unwrap();
         let text = c.render();
         assert!(text.contains("bind=SUPER SHIFT CTRL, F12, exec, screenshot"));
     }
