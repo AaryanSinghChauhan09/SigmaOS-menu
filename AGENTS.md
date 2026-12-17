@@ -23,3 +23,7 @@ bash -n sigmaos-menu
 - No hardcoded secrets — env vars or secret manager only.
 - Fail-fast errors; secure defaults.
 - Component manifest: `COMPONENT.toml`.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-menu-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
