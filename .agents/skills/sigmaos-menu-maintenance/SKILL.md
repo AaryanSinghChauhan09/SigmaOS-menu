@@ -1,6 +1,6 @@
 ---
 name: sigmaos-menu-maintenance
-description: Maintain SigmaOS-menu (sigmaos): Maintain SigmaOS-menu implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-menu (sigmaos): Maintain SigmaOS-menu implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-menu Maintenance & Parity Skill
