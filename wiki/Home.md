@@ -1,6 +1,6 @@
 # SigmaOS-menu
 
-SigmaOS component
+Menu/panel system manager.
 
 ## Overview
 
