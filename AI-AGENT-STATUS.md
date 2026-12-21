@@ -7,8 +7,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-menu
-- **Description:** (no description)
-- **Implementation:** Rust crate — 2 source file(s), ~430 LOC + shell tool(s): `sigmaos-menu`
+- **Description:** Menu/panel system manager
+- **Implementation:** Rust — 3 source file(s), ~440 LOC + 1 shell script(s), ~99 LOC + shell tool(s): `sigmaos-menu`
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 2
 - **Last commit:** docs(readme): convert wiki-style links to GitHub links; fix dead targets (2026-12-21)
