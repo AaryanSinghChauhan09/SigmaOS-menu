@@ -17,7 +17,7 @@ docs = "github-wiki"
 description = "Menu/panel system manager"
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-menu"]
 depends_on = []
 
 [maturity]
