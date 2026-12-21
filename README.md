@@ -17,10 +17,10 @@ Part of the SigmaOS multi-repository component ecosystem.
 
 ## See Also
 
-- [[SigmaOS-theme-picker]] - Theme selection
-- [[SigmaOS-update-system]] - System updates
-- [[SigmaOS-system-profile]] - System configuration
-- [[SigmaOS-sigma-sh]] - SigmaOS shell
+- [SigmaOS-theme-switcher](https://github.com/AaryanSinghChauhan09/SigmaOS-theme-switcher) - Theme selection
+- [SigmaOS-update-system](https://github.com/AaryanSinghChauhan09/SigmaOS-update-system) - System updates
+- [SigmaOS-system-profile](https://github.com/AaryanSinghChauhan09/SigmaOS-system-profile) - System configuration
+- [SigmaOS-sigma-sh](https://github.com/AaryanSinghChauhan09/SigmaOS-sigma-sh) - SigmaOS shell
 
 ## Commands
 
