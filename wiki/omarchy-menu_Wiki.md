@@ -4,7 +4,7 @@ Menu/panel system manager
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-menu`
 - **Maturity:** Stable
 
 ## Engineering principles
