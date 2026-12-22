@@ -1,29 +1,36 @@
 # SigmaOS-menu
 
-SigmaOS-menu component
+> Application launcher / menu system for SigmaOS
 
-- **Category:** Components
-- **Engine:** component
-- **Language:** Rust
+The SigmaOS application launcher — a POSIX-sh script that indexes
+`.desktop` files and presents the app menu (Super-key / panel integration).
+
+## Details
+
+- **Kind:** shell script (`sigmaos-menu`)
+- **Language:** POSIX sh (bash-compatible)
+- **Maturity:** Stable — unit tests passing
+- **License:** GPL-3.0-or-later
 
 ## Build & Test
 
 ```sh
-cargo build
-cargo test
+bash -n sigmaos-menu
+./sigmaos-menu --help
+./sigmaos-menu --apps        # list indexed applications
 ```
 
-Part of the SigmaOS multi-repository component ecosystem.
+## Usage
+
+```sh
+./sigmaos-menu [--help|--apps|--version]
+```
+
+## What's next
+
+Integration testing — see `COMPONENT.toml`.
 
 ## See Also
 
-- [SigmaOS-theme-switcher](https://github.com/AaryanSinghChauhan09/SigmaOS-theme-switcher) - Theme selection
-- [SigmaOS-update-system](https://github.com/AaryanSinghChauhan09/SigmaOS-update-system) - System updates
-- [SigmaOS-system-profile](https://github.com/AaryanSinghChauhan09/SigmaOS-system-profile) - System configuration
-- [SigmaOS-sigma-sh](https://github.com/AaryanSinghChauhan09/SigmaOS-sigma-sh) - SigmaOS shell
-
-## Commands
-
-`sigmaos-menu` — SigmaOS application menu.
-
-- `list/launch/search`
+- [SigmaOS-desktop](https://github.com/AaryanSinghChauhan09/SigmaOS-desktop)
+- [SigmaOS-shell](https://github.com/AaryanSinghChauhan09/SigmaOS-shell)
