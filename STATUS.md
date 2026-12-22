@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Menu component for SigmaOS
+- **Description:** Menu/panel system manager
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-menu` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Stable` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** Yes
