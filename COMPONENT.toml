@@ -10,6 +10,8 @@ format = "source"
 id = "SigmaOS-menu"
 license = "GPL-3.0-or-later"
 
+description = "Menu/panel system manager"
+
 [component.metadata]
 category = "sigmaos"
 branch = "main"
